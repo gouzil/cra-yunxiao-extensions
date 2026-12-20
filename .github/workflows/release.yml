@@ -37,4 +37,10 @@ jobs:
         run: |
           asset=$(ls -t releases/*.zip | head -1)
           echo "asset=$asset"
-          gh release create "$GITHUB_REF_NAME" "$asset" --repo "$GITHUB_REPOSITORY" --generate-notes --title "$GITHUB_REF_NAME"
+          notes=
+          if [ -f "docs/RELEASES/$GITHUB_REF_NAME.md" ]; then
+            notes="--notes-file docs/RELEASES/$GITHUB_REF_NAME.md"
+          else
+            notes="--generate-notes"
+          fi
+          gh release create "$GITHUB_REF_NAME" "$asset" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" $notes
