@@ -1,0 +1,22 @@
+{
+  "id": "cra.yunxiao",
+  "name": "Yunxiao 云效",
+  "version": "0.2.0",
+  "apiVersion": 1,
+  "entry": "main.js",
+  "sessionOrigins": [
+    "https://codeup.aliyun.com",
+    "https://flow.aliyun.com"
+  ],
+  "command": {
+    "title": "New Yunxiao Live Folder",
+    "description": "Add a folder with all of your Yunxiao (Aliyun) merge requests, reviews and recent pipeline runs. No setup needed — signed in automatically.",
+    "triggers": [
+      "live folder",
+      "merge requests",
+      "yunxiao",
+      "云效",
+      "codeup"
+    ]
+  }
+}

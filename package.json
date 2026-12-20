@@ -1,0 +1,27 @@
+{
+  "name": "cra-yunxiao-extensions",
+  "private": true,
+  "version": "0.4.4",
+  "type": "module",
+  "description": "Yunxiao 云效 live folder 插件（Cra / weft，纯 Cookie 零输入）+ 历史 Chrome MV3 原型。",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "icons": "node scripts/gen-icons.mjs",
+    "finalize": "node scripts/finalize-manifest.mjs",
+    "build": "node scripts/gen-icons.mjs && vite build && node scripts/finalize-manifest.mjs",
+    "package": "npm run build && node scripts/package.mjs",
+    "fmt": "prettier --write .",
+    "fmt:check": "prettier --check .",
+    "package:plugin": "node scripts/package-plugin.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11",
+    "vitest": "^3.0.5",
+    "@types/node": "^24.0.0",
+    "prettier": "^3.4.2"
+  },
+  "packageManager": "pnpm@11.21.0"
+}

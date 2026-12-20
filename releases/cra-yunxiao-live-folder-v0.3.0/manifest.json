@@ -1,0 +1,23 @@
+{
+  "id": "cra.yunxiao",
+  "name": "Yunxiao 云效",
+  "version": "0.3.0",
+  "apiVersion": 1,
+  "entry": "main.js",
+  "sessionOrigins": [
+    "https://openapi-rdc.aliyuncs.com",
+    "https://codeup.aliyun.com",
+    "https://flow.aliyun.com"
+  ],
+  "command": {
+    "title": "New Yunxiao Live Folder",
+    "description": "All of your Yunxiao merge requests, reviews and recent pipeline runs in one folder. Optional read-only token for a stable connection; org auto-detected.",
+    "triggers": [
+      "live folder",
+      "merge requests",
+      "yunxiao",
+      "云效",
+      "codeup"
+    ]
+  }
+}
