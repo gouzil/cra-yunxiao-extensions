@@ -12,14 +12,11 @@ rmSync(staging, { recursive: true, force: true });
 mkdirSync(staging, { recursive: true });
 for (const file of ["manifest.json", "main.js", "icon.svg"]) {
   execSync(
-    `cp ${JSON.stringify(join(root, "plugins/yunxiao/" + file))} ${JSON.stringify(join(staging, file))}`,
+    "cp " + JSON.stringify(join(root, "plugins/yunxiao/" + file)) + " " + JSON.stringify(join(staging, file)),
   );
 }
 rmSync(zip, { force: true });
-try {
-  execSync(`ditto -c -k --sequesterRsrc --keepParent ${JSON.stringify(staging)} ${JSON.stringify(zip)}`);
-} catch {
-  execSync(`zip -r -q ${JSON.stringify(zip)} ${JSON.stringify(staging)}`);
-}
+// 平铺压缩，确保 manifest.json 位于 ZIP 根（Cra/weft 以根上文件判读插件）。
+execSync("zip -r -q " + JSON.stringify(zip) + " .", { cwd: staging });
 console.log("packaged:", name + ".zip");
 console.log("entries: manifest.json, main.js, icon.svg");
